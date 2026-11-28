@@ -799,6 +799,30 @@ body{background:#e9e9ed;color:#242426;font-family:-apple-system,BlinkMacSystemFo
 }
 
 </style>
+
+<style id="mobile-fixed-toolbar-v10">
+/* v10: keep only the macOS title bar fixed on mobile; leave all page content scrollable */
+@media screen and (max-width: 680px) {
+  html, body { overflow-x: hidden !important; }
+  .finder-shell {
+    position: relative !important;
+    padding-top: 52px !important;
+    box-sizing: border-box !important;
+  }
+  .mac-toolbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 52px !important;
+    min-height: 52px !important;
+    box-sizing: border-box !important;
+    z-index: 1000 !important;
+    flex: none !important;
+  }
+}
+</style>
 </head>
 <body>
 <div class="shell finder-shell">
