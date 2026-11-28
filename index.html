@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<title>OSAKA — TRIP ARCHIVE · v8</title>
+<title>OSAKA — TRIP ARCHIVE · v11</title>
 <style>
 :root{--ink:#111;--muted:#777;--line:#d9d9d6;--paper:#fff;--soft:#f4f3f0}
 *{box-sizing:border-box}
@@ -823,6 +823,69 @@ body{background:#e9e9ed;color:#242426;font-family:-apple-system,BlinkMacSystemFo
   }
 }
 </style>
+
+<style id="flight-form-mobile-overflow-fix-v11">
+/* v11: prevent native time controls from exceeding their fieldset on mobile Safari */
+.flight-edit-form,
+.flight-leg-editor,
+.flight-input-grid {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+.flight-leg-editor {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.flight-input-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+.flight-input-grid label {
+  display: flex !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden;
+}
+.flight-input-grid input,
+.flight-input-grid select,
+.flight-input-grid input[type="time"] {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+.flight-input-grid input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-left: 7px !important;
+  padding-right: 7px !important;
+  text-align: center;
+  font-size: 16px !important;
+}
+@media screen and (max-width: 760px) {
+  .flight-editor-section {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: clip;
+  }
+  .flight-leg-editor {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  .flight-input-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 10px !important;
+    row-gap: 10px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="shell finder-shell">
