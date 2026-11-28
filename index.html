@@ -74,6 +74,71 @@ footer{border-top:1px solid var(--ink);padding:18px 0 34px;font-size:10px;color:
  .placename{font-size:18px}.description{font-size:10px}
 }
 @media(max-width:390px){.navlinks a{font-size:9px}.menu{display:none}.place{grid-template-columns:minmax(0,1fr) 18px;gap:10px}.info{grid-template-columns:1fr}.heroimg{height:190px}}
+
+/* Mobile layout fix: keep metadata labels and values in separate, readable columns. */
+@media (max-width: 760px) {
+  .place {
+    grid-template-columns: minmax(0, 1fr) 24px !important;
+    gap: 10px 12px !important;
+    align-items: start !important;
+    overflow: hidden;
+  }
+  .place > div:first-child {
+    min-width: 0;
+  }
+  .info {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    width: 100%;
+    min-width: 0;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+    border-left: 0 !important;
+    border-top: 1px solid var(--line) !important;
+    padding: 10px 0 2px !important;
+    margin-top: 4px;
+  }
+  .info div {
+    display: grid !important;
+    grid-template-columns: 88px minmax(0, 1fr) !important;
+    align-items: start;
+    gap: 10px !important;
+    width: 100%;
+    min-width: 0;
+    padding: 5px 0;
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+  }
+  .info b {
+    font-size: 10px !important;
+    line-height: 1.55 !important;
+    letter-spacing: .06em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .info span {
+    min-width: 0;
+    display: block;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+    color: #555;
+  }
+  .arrow {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: start;
+    padding-top: 18px;
+  }
+}
+@media (max-width: 390px) {
+  .info div {
+    grid-template-columns: 82px minmax(0, 1fr) !important;
+    gap: 8px !important;
+    font-size: 11px !important;
+  }
+}
+
 </style>
 </head>
 <body>
