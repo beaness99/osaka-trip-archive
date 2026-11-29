@@ -933,7 +933,7 @@ body{background:#e9e9ed;color:#242426;font-family:-apple-system,BlinkMacSystemFo
    <div class="ticket-meta">
      <div><span>Airline</span><strong id="ticket-airline">항공사</strong></div>
      <div><span>Flight Code</span><strong id="ticket-flight-code">편명</strong></div>
-     <div><span>Class</span><strong id="ticket-cabin">좌석 등급</strong></div>
+     <div><span>Gate</span><strong id="ticket-gate">게이트</strong></div>
    </div>
    <div class="ticket-times" id="ticket-times">항공편 정보는 체크리스트 아래에서 입력할 수 있어.</div>
  </section>
@@ -1001,7 +1001,7 @@ body{background:#e9e9ed;color:#242426;font-family:-apple-system,BlinkMacSystemFo
         <label>비행 소요 시간<input data-leg="outbound" data-flight-field="duration" placeholder="예: 1시간 50분"></label>
         <label>항공사<input data-leg="outbound" data-flight-field="airline" placeholder="예: Korean Air"></label>
         <label>항공편명<input data-leg="outbound" data-flight-field="flightCode" placeholder="예: KE721"></label>
-        <label>좌석 등급<select data-leg="outbound" data-flight-field="cabin"><option value="">선택</option><option>Economy</option><option>Premium Economy</option><option>Business</option><option>First</option></select></label>
+        <label>게이트<input data-leg="outbound" data-flight-field="gate" placeholder="예: 12번 게이트"></label>
         <label>출발 시간<input type="time" data-leg="outbound" data-flight-field="departTime"></label>
         <label>도착 시간<input type="time" data-leg="outbound" data-flight-field="arriveTime"></label>
       </div>
@@ -1016,7 +1016,7 @@ body{background:#e9e9ed;color:#242426;font-family:-apple-system,BlinkMacSystemFo
         <label>비행 소요 시간<input data-leg="return" data-flight-field="duration" placeholder="예: 2시간"></label>
         <label>항공사<input data-leg="return" data-flight-field="airline" placeholder="예: Korean Air"></label>
         <label>항공편명<input data-leg="return" data-flight-field="flightCode" placeholder="예: KE722"></label>
-        <label>좌석 등급<select data-leg="return" data-flight-field="cabin"><option value="">선택</option><option>Economy</option><option>Premium Economy</option><option>Business</option><option>First</option></select></label>
+        <label>게이트<input data-leg="return" data-flight-field="gate" placeholder="예: 23번 게이트"></label>
         <label>출발 시간<input type="time" data-leg="return" data-flight-field="departTime"></label>
         <label>도착 시간<input type="time" data-leg="return" data-flight-field="arriveTime"></label>
       </div>
@@ -1096,11 +1096,11 @@ render();
   const flightTicketTabs = document.querySelectorAll("[data-flight-view]");
   let activeFlightView = "outbound";
   let flightState = {
-    outbound: {fromCity:"",fromCode:"",toCity:"",toCode:"",duration:"",airline:"",flightCode:"",cabin:"",departTime:"",arriveTime:""},
-    return: {fromCity:"",fromCode:"",toCity:"",toCode:"",duration:"",airline:"",flightCode:"",cabin:"",departTime:"",arriveTime:""}
+    outbound: {fromCity:"",fromCode:"",toCity:"",toCode:"",duration:"",airline:"",flightCode:"",gate:"",departTime:"",arriveTime:""},
+    return: {fromCity:"",fromCode:"",toCity:"",toCode:"",duration:"",airline:"",flightCode:"",gate:"",departTime:"",arriveTime:""}
   };
   const FLIGHT_STORAGE_KEY = "osaka-trip-flight-info-v1";
-  const flightFields = ["fromCity","fromCode","toCity","toCode","duration","airline","flightCode","cabin","departTime","arriveTime"];
+  const flightFields = ["fromCity","fromCode","toCity","toCode","duration","airline","flightCode","gate","departTime","arriveTime"];
 
   function renderFlightTicket() {
     const leg = flightState[activeFlightView] || {};
@@ -1112,7 +1112,7 @@ render();
     put("ticket-duration", leg.duration, "비행 시간");
     put("ticket-airline", leg.airline, "항공사");
     put("ticket-flight-code", leg.flightCode, "편명");
-    put("ticket-cabin", leg.cabin, "좌석 등급");
+    put("ticket-gate", leg.gate, "게이트");
     const times = [leg.departTime ? `출발 ${leg.departTime}` : "", leg.arriveTime ? `도착 ${leg.arriveTime}` : ""].filter(Boolean).join("　·　");
     put("ticket-times", times, "항공편 정보는 체크리스트 아래에서 입력할 수 있어.");
     flightTicketTabs.forEach(button => {
