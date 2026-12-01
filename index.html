@@ -1627,10 +1627,12 @@ document.querySelectorAll('.side-filter').forEach(button=>button.addEventListene
 }
 
 @media(min-width:681px){
- #cards .place .subname{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
- #cards .place .menu-open-btn{display:inline-flex;width:auto;align-items:center;gap:5px;margin:0 0 0 4px;padding:4px 8px;border:1px solid #e1ded8;border-radius:5px;background:transparent;color:#77716a;font-size:9px;font-weight:600;letter-spacing:.02em;line-height:1.35}
- #cards .place .menu-open-btn:hover{background:#f3f0eb;border-color:#c9c1b6;color:#403b36}
- #cards .place .menu-open-btn .menu-btn-mark{font-size:10px;color:#9a8068}
+ #cards .place .place-plan-add{display:flex;align-items:center;gap:7px;flex-wrap:nowrap}
+ #cards .place .menu-open-btn{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:5px;height:36px;margin:0;padding:0 11px;border:1px solid #dedee3;border-radius:6px;background:#fff;color:#77716a;font:inherit;font-size:10px;font-weight:600;letter-spacing:0;line-height:1;white-space:nowrap}
+ #cards .place .menu-open-btn:hover{background:#f7f6f3;border-color:#c9c1b6;color:#403b36}
+ #cards .place .menu-open-btn .menu-btn-mark{font-size:11px;color:#9a8068}
+ #cards .place .place-day-select{height:36px}
+ #cards .place .add-place-to-plan{height:36px}
 }
 </style>
 <div class="menu-modal" id="menu-modal" aria-hidden="true">
@@ -1654,7 +1656,7 @@ document.querySelectorAll('.side-filter').forEach(button=>button.addEventListene
    const btn=document.createElement('button');btn.type='button';btn.className='menu-open-btn';
    btn.innerHTML='<span class="menu-btn-mark">▤</span><span>메뉴판 보기</span><span aria-hidden="true">↗</span>';
    btn.addEventListener('click',()=>{title.textContent=entry.title;img.src=entry.src;img.alt=entry.title+' 메뉴판';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';});
-   const meta=card.querySelector('.subname');const desc=card.querySelector('.description');const anchor=window.matchMedia("(min-width:681px)").matches?(meta||heading):(desc||heading);anchor.insertAdjacentElement('afterend',btn);
+   const desc=card.querySelector('.description');if(window.matchMedia("(min-width:681px)").matches){const controls=card.querySelector('.place-plan-add');(controls||desc||heading).appendChild(btn);}else{(desc||heading).insertAdjacentElement('afterend',btn);}
   });
  }
  const observer=new MutationObserver(attach);const cards=document.getElementById('cards');
