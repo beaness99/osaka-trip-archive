@@ -971,6 +971,16 @@ body{background:#e9e9ed;color:#242426;font-family:-apple-system,BlinkMacSystemFo
 }
 </style>
 
+
+<style id="main-category-collapse-style">
+.main-category-control{display:flex;justify-content:flex-end;margin-top:10px}
+.main-category-control button{display:inline-flex;align-items:center;gap:10px;border:1px solid #dedee2;border-radius:7px;background:#fafafc;color:#73737a;padding:7px 11px;font:inherit;font-size:10px;letter-spacing:.025em;cursor:pointer}
+.main-category-control button:hover{border-color:#bfc9d8;color:#333}
+.main-category-chevron{font-size:13px;line-height:1}
+#chips[hidden]{display:none!important}
+#chips.is-open{display:flex!important;margin-top:10px}
+@media(max-width:680px){.main-category-control{margin-top:9px}.main-category-control button{padding:8px 11px}}
+</style>
 </head>
 <body>
 <div class="shell finder-shell">
@@ -1027,7 +1037,8 @@ body{background:#e9e9ed;color:#242426;font-family:-apple-system,BlinkMacSystemFo
 <section class="finder" id="places">
  <div class="finderbar"><div><div class="searchlabel">SEARCH　⌕</div><input id="q" type="search" placeholder="장소명, 메뉴, 지역, 키워드 검색"></div>
  <select id="category" aria-hidden="true" tabindex="-1" style="display:none"><option value="">ALL</option></select></div>
- <div class="chips" id="chips"></div>
+ <div class="main-category-control"><button type="button" id="main-category-toggle" aria-expanded="false" aria-controls="chips"><span>카테고리</span><span class="main-category-chevron" aria-hidden="true">＋</span></button></div>
+ <div class="chips" id="chips" hidden></div>
  <div class="countline"><div><h2 id="currentHeading">ALL</h2></div><span class="count" id="count"></span></div>
  <div class="list" id="cards"></div><div class="empty" id="empty">NO RESULTS — 검색 조건을 바꿔봐.</div>
 </section>
@@ -1141,6 +1152,14 @@ const mapUrl=x=>x.directUrl||("https://www.google.com/maps/search/?api=1&query="
 const cats=["가챠·굿즈","일반 쇼핑","식사","카페","관광","기타"];
 [...new Set(data.map(x=>x.category).filter(Boolean))].forEach(v=>category.add(new Option(v,v)));
 cats.forEach(v=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=v.toUpperCase();b.addEventListener("click",()=>{category.value=v==="전체"?"":v;chips.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c===b));render()});chips.appendChild(b)});
+const mainCategoryToggle=$("main-category-toggle");
+mainCategoryToggle.addEventListener("click",()=>{
+ const isOpen=mainCategoryToggle.getAttribute("aria-expanded")==="true";
+ mainCategoryToggle.setAttribute("aria-expanded",String(!isOpen));
+ chips.hidden=isOpen;
+ chips.classList.toggle("is-open",!isOpen);
+ mainCategoryToggle.querySelector(".main-category-chevron").textContent=isOpen?"＋":"－";
+});
 function render(){
  currentHeading.textContent=category.value||"ALL";
  const term=q.value.trim().toLocaleLowerCase();
